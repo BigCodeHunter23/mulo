@@ -10,6 +10,7 @@ import {
   PROVIDER_OFF,
   providerOn,
   providerOptions,
+  signInAddress,
 } from "@/lib/oauth";
 import { allowAddress } from "@/lib/rate-limit";
 import { emailSchema } from "@/lib/validation";
@@ -22,9 +23,10 @@ const startBody = z.object({
 });
 
 /**
- * Starts signing in through the browser: the page for the app to open, and
- * `state` (Supabase's storage, holding the PKCE verifier) for the app to hand
- * back to `auth/oauth/exchange`. Nothing is kept here.
+ * Starts signing in through the browser: the page for the app to open (on
+ * MULO's own address, which forwards to Supabase), and `state` (Supabase's
+ * storage, holding the PKCE verifier) for the app to hand back to
+ * `auth/oauth/exchange`. Nothing is kept here.
  */
 export const POST = appRoute(async (request: NextRequest) => {
   // A malformed body is a fault in the app, not something to word for people.
@@ -44,5 +46,9 @@ export const POST = appRoute(async (request: NextRequest) => {
     },
   });
   if (error || !data.url) return appError(400, "Couldn't start signing in. Try again.");
-  return appJson<OAuthStartResult>({ ok: true, url: data.url, state: storage.snapshot() });
+  return appJson<OAuthStartResult>({
+    ok: true,
+    url: signInAddress(data.url),
+    state: storage.snapshot(),
+  });
 });

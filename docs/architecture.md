@@ -54,7 +54,10 @@ Apple sheet, checked by Supabase) are in `test/app-api-auth-social.test.ts`.
 Google, and Apple off the iPhone, go through the browser: `auth/oauth/start` answers
 the page to open and `state`, Supabase's PKCE storage (`src/lib/oauth.ts`), which
 the app hands back with the code to `auth/oauth/exchange`, so nothing is kept here and
-a caught `mulo://` link is useless without it. Only `mulo://auth/callback` is
+a caught `mulo://` link is useless without it. The page to open is MULO's own
+`/auth/go`, which forwards to Supabase's sign-in and nowhere else: the iPhone
+names the first site in its "MULO wants to use … to sign in" question, and
+people know getmulo.com. Only `mulo://auth/callback` is
 ever asked for as the return address, and Supabase's Redirect URLs list is the
 real boundary. Confirming it's them sends `expectedUserId` to `auth/apple` or
 `auth/oauth/exchange`: another account is answered 409 `OTHER_ACCOUNT`, its

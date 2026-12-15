@@ -46,6 +46,7 @@ describe("needsSignIn", () => {
     "/login",
     "/auth/reset",
     "/auth/email-change",
+    "/auth/go",
     "/admin/reports",
     "/diary/lastfm/callback",
     "/u/alex/diary",

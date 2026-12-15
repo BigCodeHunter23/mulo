@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import type { OAuthProvider } from "@/lib/app-api";
+import { callbackOrigin } from "@/lib/auth";
 import { supabaseAnonKey, supabaseUrl } from "@/lib/env";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -70,6 +71,36 @@ export function providerOn(provider: OAuthProvider): provider is (typeof OAUTH_P
  */
 export function allowedRedirect(address: string): boolean {
   return address === APP_REDIRECT;
+}
+
+/** MULO's own page that forwards to Supabase's sign-in (`app/auth/go`). */
+const GO_PATH = "/auth/go";
+
+const authorizePage = () => `${supabaseUrl()}/auth/v1/authorize`;
+
+/**
+ * Supabase's sign-in address, started from MULO's own. Before anything loads,
+ * the iPhone asks "MULO wants to use … to sign in", naming the site it's about
+ * to open, and people know getmulo.com but not Supabase. Any other address is
+ * left as it is.
+ */
+export function signInAddress(url: string): string {
+  const start = `${authorizePage()}?`;
+  return url.startsWith(start) ? `${callbackOrigin()}${GO_PATH}?${url.slice(start.length)}` : url;
+}
+
+/**
+ * Where `/auth/go` forwards to, or null when it isn't a sign-in the app could
+ * have started. Only the query comes from the address: the host and path are
+ * always Supabase's sign-in, so the page can't be used to send people anywhere
+ * else.
+ */
+export function signInPage(query: URLSearchParams): string | null {
+  const back = query.getAll("redirect_to");
+  const provider = query.getAll("provider");
+  if (provider.length !== 1 || !OAUTH_PROVIDERS.some((on) => on === provider[0])) return null;
+  if (back.length !== 1 || !allowedRedirect(back[0])) return null;
+  return `${authorizePage()}?${query}`;
 }
 
 type Store = Record<string, string>;

@@ -142,6 +142,7 @@ beforeEach(() => {
   vi.stubEnv("VERCEL_ENV", "production");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://project.supabase.co");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon");
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://getmulo.com");
 });
 
 describe("POST auth/apple", () => {
@@ -348,6 +349,8 @@ const KEY = "mulo-app-oauth";
 const FLOW = "0123456789abcdef0123456789abcdef";
 const SLOT = `${KEY}-flow-${FLOW}-code-verifier`;
 const AUTHORIZE = "https://project.supabase.co/auth/v1/authorize?provider=google";
+/** The same sign-in, started from MULO's own address (`auth/go`). */
+const STARTS_AT = "https://getmulo.com/auth/go?provider=google";
 
 describe("POST auth/oauth/start", () => {
   const start = async (body: unknown) =>
@@ -369,7 +372,7 @@ describe("POST auth/oauth/start", () => {
     const response = await start(google);
     expect(response.status).toBe(200);
     const body = await response.json();
-    expect(body).toEqual({ ok: true, url: AUTHORIZE, state: expect.any(String) });
+    expect(body).toEqual({ ok: true, url: STARTS_AT, state: expect.any(String) });
     expect(JSON.parse(body.state)).toEqual({ [SLOT]: JSON.stringify("the-verifier") });
     expect(oauth.signInWithOAuth).toHaveBeenCalledWith(
       {
