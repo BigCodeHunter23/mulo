@@ -60,6 +60,16 @@ Dashboard → **Authentication → Email Templates**, in **Confirm signup** and
 - Reset password:
   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/auth/update-password`
 
+- Change email address:
+  `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change&next=/profile/account`
+  (with secure email change on, the first of the two links lands on "One more link")
+
+The whole designed emails, with these links in them, are in
+[docs/email-templates/](email-templates/): paste each file's contents into
+the template of the same name, with the subject from `build.py`. Edit
+`build.py` and run `python build.py <folder>` to change them; it also writes
+a `preview.html`. They went live on 15 December 2026.
+
 Check: request a password reset on a laptop, open the email on a phone. The
 link should open "Choose a new password".
 

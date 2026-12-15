@@ -16,3 +16,6 @@ src/lib/drop-lineup.ts
 # Prose and SQL keep the line breaks they were written with.
 *.md
 /supabase/
+
+# Pasted into Supabase exactly as they are (docs/supabase-setup.md, section 2).
+docs/email-templates/*.html
