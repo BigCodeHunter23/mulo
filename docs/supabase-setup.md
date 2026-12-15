@@ -141,10 +141,10 @@ Dashboard → **Authentication → Sign In / Providers**:
   of their own, and keep a way into your account after you sign in with
   Google.
 - **Apple**: turn it on, then
-  - **Client IDs**: the website's Services ID (the same value as
-    `APPLE_SERVICES_ID` in Vercel), then a comma, then `com.mulo.app` (the iPhone
+  - **Client IDs**: the website's Services ID, `com.getmulo.web` (the same value as
+    `APPLE_SERVICES_ID` in Vercel), then a comma, then `com.getmulo.app` (the iPhone
     app). **The Services ID must come first**: Supabase uses the first one for the
-    website's sign-in, and Apple refuses `com.mulo.app` there. **Never add
+    website's sign-in, and Apple refuses `com.getmulo.app` there. **Never add
     `host.exp.Exponent`**: that's Expo Go's id, and it would let any Expo Go
     project's Apple sign-ins into MULO.
   - **Secret Key (for OAuth)**: the key Apple's instructions have you make
