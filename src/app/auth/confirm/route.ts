@@ -60,6 +60,11 @@ export async function GET(request: NextRequest) {
         : null;
 
     const user = result && !result.error ? result.data.user : null;
+    // Secure email change sends a link to both addresses. The first one
+    // followed is accepted without a user or a session: halfway, not expired.
+    if (type === "email_change" && result && !result.error && !user) {
+      redirect("/auth/email-change");
+    }
     if (user) {
       // A confirmed sign-up that arrived through somebody's invite link.
       await consumeInviteCookie(user.id);
