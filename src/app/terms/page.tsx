@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, List, Section } from "@/components/Legal";
-import { CONTACT_EMAIL, JURISDICTION, MINIMUM_AGE, OPERATOR } from "@/lib/legal";
+import { CONTACT_EMAIL, JURISDICTION, MINIMUM_AGE, RUN_BY } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Terms",
@@ -16,7 +16,7 @@ export default function TermsPage() {
     >
       <Section title="Who you're dealing with">
         <p>
-          MULO is run by {OPERATOR} from {JURISDICTION}. Questions, problems and complaints go to{" "}
+          MULO is run by {RUN_BY}. Questions, problems and complaints go to{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="text-accent underline-offset-4 hover:underline"
@@ -55,10 +55,10 @@ export default function TermsPage() {
           <strong className="text-text">
             MULO has no tolerance for objectionable content or abusive users.
           </strong>{" "}
-          Every review, take, list and profile can be reported, on the website and in the app, and
-          anybody can be blocked from their profile, which hides each of you from the other. Every
-          report is read by a person within 24 hours: anything over the line is removed, and the
-          account that posted it can be closed with it.
+          Every review, take, reply, list and profile can be reported, on the website and in the
+          app, and anybody can be blocked from their profile, which hides each of you from the
+          other. Every report is read by a person within 24 hours: anything over the line is
+          removed, and the account that posted it can be closed with it.
         </p>
       </Section>
 

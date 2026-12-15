@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, List, Section } from "@/components/Legal";
-import { CONTACT_EMAIL, JURISDICTION, MINIMUM_AGE, OPERATOR } from "@/lib/legal";
+import { CONTACT_EMAIL, MINIMUM_AGE, RUN_BY } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -16,8 +16,8 @@ export default function PrivacyPage() {
     >
       <Section title="Who runs MULO">
         <p>
-          MULO is run by {OPERATOR} from {JURISDICTION}. Anything on this page, or anything
-          you&rsquo;d like done with your information, reaches a person at{" "}
+          MULO is run by {RUN_BY}. Anything on this page, or anything you&rsquo;d like done with
+          your information, reaches a person at{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="text-accent underline-offset-4 hover:underline"

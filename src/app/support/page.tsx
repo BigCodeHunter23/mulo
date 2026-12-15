@@ -40,9 +40,9 @@ export default function SupportPage() {
             items={[
               <>
                 <strong className="text-text">Report it:</strong> there&rsquo;s a Report link on
-                every review, take, list and profile (in the app, a profile&rsquo;s is under its
-                &ldquo;&#8943;&rdquo; button). A person reads each report, and anything over the
-                line is removed.
+                every review, take, reply, list and profile (in the app, a profile&rsquo;s and a
+                reply&rsquo;s are under their &ldquo;&#8943;&rdquo; button). A person reads each
+                report, and anything over the line is removed.
               </>,
               <>
                 <strong className="text-text">Block somebody:</strong> from their profile (in the
