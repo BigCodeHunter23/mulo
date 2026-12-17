@@ -12,7 +12,7 @@ export const RUN_BY = "Alex Bacskos and Stephen Tsanoudakis from Victoria, Austr
 export const CONTACT_EMAIL = "hello@getmulo.com";
 
 /** The youngest somebody can be and hold an account. */
-export const MINIMUM_AGE = 13;
+export const MINIMUM_AGE = 16;
 
 /** Whose law applies to the terms. */
 export const JURISDICTION = "Victoria, Australia";
